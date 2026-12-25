@@ -32,7 +32,7 @@ public class CallReceiver extends BroadcastReceiver{
   m=m.replace("{nombre}",p.getString("nombre","Manuel Rincones"));
   SmsManager sm=null;
   try{int sub=SubscriptionManager.getDefaultSmsSubscriptionId();
-   if(sub!=SubscriptionManager.INVALID_SUBSCRIPTION_ID)sm=SmsManager.createForSubscriptionId(sub);
+   if(sub!=SubscriptionManager.INVALID_SUBSCRIPTION_ID)sm=c.getSystemService(SmsManager.class).createForSubscriptionId(sub);
   }catch(Exception e){}
   if(sm==null)sm=c.getSystemService(SmsManager.class);
   sm.sendMultipartTextMessage(numero,null,sm.divideMessage(m),null,null);
